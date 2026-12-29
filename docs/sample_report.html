@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SULT Life Contingencies & FPT Reserve Lab</title>
+<style>
+  :root {
+    --bg: #fbf7f0;
+    --card: #fffdf8;
+    --ink: #241f1a;
+    --muted: #6c6258;
+    --accent: #b85d2b;
+    --accent2: #2d6a4f;
+    --border: #e6dccf;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 18px;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Georgia, serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 18px; margin-bottom: 24px;
+  }
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px;
+    color: var(--accent); font-weight: 700;
+  }
+  h1 { margin: 6px 0 8px; font-size: 30px; }
+  .sub { color: var(--muted); margin: 0; font-size: 15px; }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px; margin: 22px 0;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  .kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .kpi .val { font-size: 24px; font-weight: 700; margin-top: 4px; color: var(--ink); }
+  .kpi .note { font-size: 12px; color: var(--accent2); margin-top: 2px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px; margin-bottom: 20px;
+  }
+  h2 { margin: 0 0 12px; font-size: 19px; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+  .memo {
+    white-space: pre-wrap; background: #f6efe4; padding: 16px;
+    border-left: 4px solid var(--accent); border-radius: 8px; font-size: 14px;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Actuarial Science · SOA FAM-L / ALTAM Life Contingencies</div>
+    <h1>SULT Life Contingencies & FPT Reserve Lab</h1>
+    <p class="sub">Exact Makeham survival model, Net Level Premium vs Full Preliminary Term reserves, and Thiele recursion verification.</p>
+  </header>
+  <section class="kpis"><div class="kpi"><div class="lbl">Whole Life Ax</div><div class="val">0.09653</div><div class="note">Issue age x=35, i=5.0%</div></div><div class="kpi"><div class="lbl">Annuity-Due ä_x</div><div class="val">18.9728</div><div class="note">Monthly ä_x^(12) = 18.5104</div></div><div class="kpi"><div class="lbl">Net Level Premium</div><div class="val">$508.81/yr</div><div class="note">Face $100,000</div></div><div class="kpi"><div class="lbl">FPT Yr-1 / Renewal</div><div class="val">$37 / $535</div><div class="note">Thiele err: 0.00e+00</div></div></section>
+  
+  <div class="card">
+    <h2>NLP vs Full Preliminary Term (FPT) Reserve Trajectory</h2>
+    <svg viewBox="0 0 860 260" width="100%" style="background:#f9f4eb;border-radius:10px"><polyline fill="none" stroke="#b85d2b" stroke-width="3" points="65.0,224.0 90.7,220.5 116.3,216.8 142.0,213.0 167.7,209.0 193.3,204.8 219.0,200.4 244.7,195.9 270.3,191.1 296.0,186.1 321.7,180.9 347.3,175.5 373.0,169.8 398.7,164.0 424.3,157.8 450.0,151.4 475.7,144.8 501.3,137.9 527.0,130.7 552.7,123.2 578.3,115.5 604.0,107.5 629.7,99.2 655.3,90.6 681.0,81.6 706.7,72.4 732.3,62.9 758.0,53.2 783.7,43.1 809.3,32.7 835.0,22.0"/><polyline fill="none" stroke="#2d6a4f" stroke-width="3" stroke-dasharray="7,5" points="65.0,224.0 90.7,224.0 116.3,220.3 142.0,216.5 167.7,212.4 193.3,208.2 219.0,203.8 244.7,199.2 270.3,194.5 296.0,189.4 321.7,184.2 347.3,178.8 373.0,173.1 398.7,167.2 424.3,161.0 450.0,154.6 475.7,147.9 501.3,141.0 527.0,133.7 552.7,126.3 578.3,118.5 604.0,110.4 629.7,102.1 655.3,93.4 681.0,84.5 706.7,75.2 732.3,65.7 758.0,55.8 783.7,45.7 809.3,35.2 835.0,24.5"/><line x1="65" y1="224" x2="835" y2="224" stroke="#cbbba7" stroke-width="1.5"/><line x1="65" y1="22" x2="65" y2="224" stroke="#cbbba7" stroke-width="1.5"/><text x="77" y="34" font-size="12" font-weight="700" fill="#b85d2b">Solid: Net Level Premium Reserve (NLP)</text><text x="77" y="52" font-size="12" font-weight="700" fill="#2d6a4f">Dashed: Full Preliminary Term Reserve (FPT)</text><text x="835" y="248" text-anchor="end" font-size="11" fill="#6c6258">Policy Year t (0 to 30)</text></svg>
+  </div>
+  <div class="card">
+    <h2>Policy Value Schedule (SOA SULT Makeham Law)</h2>
+    <table>
+      <tr><th>Policy Year</th><th>Attained Age</th><th>Mortality q_x</th><th>NLP Reserve</th><th>FPT Reserve</th><th>FPT Expense Relief</th></tr>
+      <tr><td>Year 0</td><td>35</td><td>0.391&permil;</td><td>$0.00</td><td>$0.00</td><td>$0.00</td></tr><tr><td>Year 1</td><td>36</td><td>0.412&permil;</td><td>$495.32</td><td>$0.00</td><td>$495.32</td></tr><tr><td>Year 2</td><td>37</td><td>0.436&permil;</td><td>$1,013.50</td><td>$520.76</td><td>$492.74</td></tr><tr><td>Year 5</td><td>40</td><td>0.527&permil;</td><td>$2,714.51</td><td>$2,230.24</td><td>$484.27</td></tr><tr><td>Year 10</td><td>45</td><td>0.771&permil;</td><td>$6,095.90</td><td>$5,628.46</td><td>$467.44</td></tr><tr><td>Year 15</td><td>50</td><td>1.209&permil;</td><td>$10,268.60</td><td>$9,821.94</td><td>$446.67</td></tr><tr><td>Year 20</td><td>55</td><td>1.993&permil;</td><td>$15,353.09</td><td>$14,931.73</td><td>$421.36</td></tr><tr><td>Year 25</td><td>60</td><td>3.398&permil;</td><td>$21,444.94</td><td>$21,053.90</td><td>$391.03</td></tr><tr><td>Year 30</td><td>65</td><td>5.915&permil;</td><td>$28,582.98</td><td>$28,227.48</td><td>$355.50</td></tr>
+    </table>
+  </div>
+
+  <footer>Generated with zero-dependency Python · Kai Teng (TurkeyKai) Quantitative &amp; Actuarial Portfolio</footer>
+</div>
+</body>
+</html>
